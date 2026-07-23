@@ -1,5 +1,10 @@
-import api from "./api";
+import { api } from "./api";
 
-export const login = (data) => api.post("auth/login/", data);
+export const register = (userData) =>
+  api.post("/users/register/", userData);
 
-export const register = (data) => api.post("auth/register/", data);
+export const login = (credentials) =>
+  api.post("/users/login/", credentials);
+
+export const getProfile = () =>
+  api.get("/users/profile/");

@@ -1,27 +1,87 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from 'react-router-dom';
+import useAuth from '../hooks/useAuth';
+import Home from '../pages/Home';
+import Login from '../pages/Login';
+import Register from '../pages/Register';
+import RecipeDetails from '../pages/RecipeDetails';
+import CreateRecipe from '../pages/CreateRecipe';
+import EditRecipe from '../pages/EditRecipe';
+import Favorites from '../pages/Favorites';
+import Profile from '../pages/Profile';
+import NotFound from '../pages/NotFound';
 
-import Home from "../pages/Home";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
-import RecipeDetails from "../pages/RecipeDetails";
-import CreateRecipe from "../pages/CreateRecipe";
-import EditRecipe from "../pages/EditRecipe";
-import Favorites from "../pages/Favorites";
-import Profile from "../pages/Profile";
-import NotFound from "../pages/NotFound";
+const ProtectedRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <div className="loader">Checking authentication...</div>;
+  }
+
+  return isAuthenticated ? children : <Navigate to="/login" replace />;
+};
 
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/recipes/:id" element={<RecipeDetails />} />
-      <Route path="/recipes/create" element={<CreateRecipe />} />
-      <Route path="/recipes/edit/:id" element={<EditRecipe />} />
-      <Route path="/favorites" element={<Favorites />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route path="*" element={<NotFound />} />
+
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Home />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/recipes/:id"
+        element={
+          <ProtectedRoute>
+            <RecipeDetails />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/recipes/create"
+        element={
+          <ProtectedRoute>
+            <CreateRecipe />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/recipes/edit/:id"
+        element={
+          <ProtectedRoute>
+            <EditRecipe />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/favorites"
+        element={
+          <ProtectedRoute>
+            <Favorites />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="*"
+        element={
+          <ProtectedRoute>
+            <NotFound />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
