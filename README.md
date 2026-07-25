@@ -24,41 +24,38 @@ A Django REST API backend for the Recipe Hub application, enabling users to disc
 - **Documentation**: drf-spectacular 0.30.0
 - **Image Processing**: Pillow 12.3.0
 
-## Project Structure
+PROJECT STRUCTURE
 
-
-## Database Models
-
-### User
+1. User
 - Custom user model extending Django's AbstractUser
 - Email-based authentication (USERNAME_FIELD = "email")
 - Fields: username, email, bio, created_at
 - Relationships: recipes (author), recipe_reviews, favorite_recipes
 
-### Recipe
+2. Recipe
 - Main recipe entity
 - Fields: title, description, ingredients, instructions, prep_time, cook_time, image, created_at, updated_at
 - Relationships: category (ForeignKey), author (ForeignKey to User)
 
-### Category
+3.  Category
 - Recipe categories
 - Fields: name (unique), description, created_at
 
-### Ingredient
+4. Ingredient
 - Individual ingredients
 - Fields: name (unique), created_at
 
-### RecipeIngredient
+5. RecipeIngredient
 - Junction table linking Recipe to Ingredient
 - Fields: recipe (FK), ingredient (FK), quantity, unit
 - Unique constraint: recipe + ingredient combination
 
-### Review
+6. Review
 - Recipe reviews and ratings
 - Fields: recipe (FK), author (FK), rating (1-5), comment, created_at, updated_at
 - Unique constraint: one review per user per recipe
 
-### Favorite
+7.  Favorite
 - User's favorite recipes
 - Fields: user (FK), recipe (FK), created_at
 - Unique constraint: user + recipe combination
@@ -165,36 +162,3 @@ python manage.py makemigrations
 python manage.py migrate
 Database Reset
 bash
-# Delete existing database
-rm db.sqlite3
-# Recreate database
-python manage.py migrate
-Security Notes
-⚠️ Current Development Settings:
-
-DEBUG = True - Never use in production
-SECRET_KEY is exposed - use environment variables in production
-ALLOWED_HOSTS is empty - configure for your domain in production
-Production Deployment
-Before deploying:
-
-Set DEBUG = False
-Use a strong, unique SECRET_KEY
-Update ALLOWED_HOSTS with your domain
-Use PostgreSQL instead of SQLite
-Set up proper CORS origins
-Use environment variables for sensitive data
-Enable HTTPS
-Contributing
-Fork the repository
-Create a feature branch (git checkout -b feature/AmazingFeature)
-Commit changes (git commit -m 'Add some AmazingFeature')
-Push to the branch (git push origin feature/AmazingFeature)
-Open a Pull Request
-License
-This project is open source and available under the MIT License.
-
-Support
-For issues or questions, please create an GitHub issue in the repository.
-
-
