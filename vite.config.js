@@ -1,12 +1,21 @@
-import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react()],
+  base: '/recipe-hub-frontend/',
+  build: {
+    outDir: 'docs'  
+  },
   server: {
     port: 5173,
     watch: {
-      ignored: ['**/node_modules/**', '**/.git/**', '**/.cache/**', '**/dist/**'],
+      ignored: [
+        '**/node_modules/**',
+        '**/.git/**',
+        '**/.cache/**',
+        '**/dist/**'
+      ]
     },
     proxy: {
       '/api': {
@@ -20,7 +29,7 @@ export default defineConfig({
       '/uploads': {
         target: 'http://localhost:8000',
         changeOrigin: true,
-      },
-    },
-  },
+      }
+    }
+  }
 });
