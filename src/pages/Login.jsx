@@ -43,7 +43,7 @@ const Login = () => {
       <div className="main-container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
         <div style={{ background: 'white', padding: '3rem', borderRadius: '20px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', maxWidth: '400px', width: '100%' }}>
           <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>🔐 Login</h1>
-          <p style={{ textAlign: 'center', color: '#666', marginBottom: '2rem' }}>Welcome back to Recipe Hub</p>
+          <p style={{ textAlign: 'center', color: '#666', marginBottom: '2rem' }}>Welcome to Recipe Hub</p>
 
           {error && (
             <div style={{ background: '#fee', color: '#c00', padding: '0.8rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.9rem' }}>
